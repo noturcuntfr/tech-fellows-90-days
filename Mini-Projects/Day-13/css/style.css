@@ -1,0 +1,223 @@
+/* Task 1: Box Anatomy */
+.box {
+    width: 200px; 
+    height: 100px;
+    padding: 20px;
+    border: 5px solid navy;
+    margin: 30px;
+    background-color: lightblue;
+}
+/* Content width 200px.
+   padding adds 20px on both sides.
+   border adds 5px on both sides.
+   margin adds 30px on both sides. 
+   Total space including margin is 310px 
+*/
+
+.box-border-box {
+    width: 200px;
+    height: 100px;
+    padding: 20px;
+    border: 5px solid navy;
+    margin: 30px;
+    background-color: lightgreen;
+}
+/* With border-box, the total visible width is 200px.
+   Without border-box, the visible width is 250px.
+   Difference: 50px.
+*/
+
+/* Global box-sizing reset */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Task 3: Padding Shorthand */
+
+/* Top: 10px, Right: 10px, Bottom: 10px, Left: 10px */
+.padding-one {
+    padding: 10px;
+    background-color: lightblue;
+    margin: 10px;
+}
+
+/* Top: 10px, Right: 30px, Bottom: 10px, Left: 30px */
+.padding-two {
+    padding: 10px 30px;
+    background-color: lightgreen;
+    margin: 10px;
+}
+
+/* Top: 10px, Right: 30px, Bottom: 20px, Left: 30px */
+.padding-three {
+    padding: 10px 30px 20px;
+    background-color: lightyellow;
+    margin: 10px;
+}
+
+/* Top: 5px, Right: 10px, Bottom: 15px, Left: 20px */
+.padding-four {
+    padding: 5px 10px 15px 20px;
+    background-color: lightpink;
+    margin: 10px;
+}
+
+/* Task 4: Centering with max-width */
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    border: 1px solid navy;
+    padding: 20px;
+    background-color: #e6f2ff;
+}
+
+/* This container has a fixed width of 600px.
+   On narrow screens, it may overflow horizontally. */
+
+.fixed-container {
+    width: 600px;
+    margin: 20px auto;
+    border: 1px solid red;
+    padding: 20px;
+    background-color: #fff0e6;
+}
+
+/* Task 5: Margin Collapsing */
+
+.first-para {
+    margin-bottom: 40px;
+    background-color: lightblue;
+}
+
+.second-para {
+    margin-top: 20px;
+    background-color: lightgreen;
+}
+
+/* Expected gap: 60px (40px + 20px).
+   Actual gap: 40px because vertical margins collapse.
+   The larger margin is used instead of adding both.
+*/
+
+/* Task 6: Inline vs Block */
+
+/* Inline elements ignore width, height and vertical margins */
+.inline-box {
+    display: inline;
+    width: 150px;
+    height: 50px;
+    margin-top: 20px;
+    background-color: lightblue;
+    border: 1px solid navy;
+}
+
+/* Inline-block elements respect width, height and margins */
+.inline-block-box {
+    display: inline-block;
+    width: 150px;
+    height: 50px;
+    margin-top: 20px;
+    background-color: lightgreen;
+    border: 1px solid green;
+}
+
+/* Turning a link into a button */
+.button-link {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: navy;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+/* Task 7: Borders, Radius and Shadow */
+
+.card {
+    padding: 20px;
+    margin: 20px;
+    border: 2px solid navy;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    /* Thicker bottom border in a different color */
+    border-bottom: 4px solid royalblue;
+}
+
+.circle {
+    width: 100px;
+    height: 100px;
+    background-color: lightblue;
+    border-radius: 50%;
+    margin: 20px;
+}
+
+
+/* Task 8: Reusable spacing scale for consistent form spacing */
+
+/* Spacing scale */
+:root {
+    --space-1: 5px;
+    --space-2: 10px;
+    --space-3: 15px;
+    --space-4: 20px;
+}
+
+.demo-form {
+    width: 100%;
+    max-width: 500px;
+    padding: var(--space-4);
+    border: 1px solid navy;
+    margin: 20px;
+}
+
+.field {
+    margin-bottom: var(--space-3);
+}
+
+.field label {
+    display: block;
+    margin-bottom: var(--space-1);
+}
+
+.field input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid gray;
+}
+
+.demo-form button {
+    padding: var(--space-2) var(--space-4);
+    background-color: navy;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+/* Task 9: Fixed all six CSS syntax and value errors */
+
+/* Mistake 1: Width was missing the px unit. */
+.debug-card {
+    width: 300px;
+
+    /* Mistake 2: Padding had five values instead of four. */
+    padding: 10px 20px 30px 40px;
+
+    /* Mistake 3: Center is not a valid margin value. */
+    margin: 20px auto;
+
+    /* Mistake 4: Border had an extra value and incorrect order. */
+    border: 2px solid red;
+
+    /* Mistake 5: Border-radius was missing the px unit. */
+    border-radius: 10px;
+
+    /* Mistake 6: Border-box is the correct box-sizing value. */
+    box-sizing: border-box;
+
+    background-color: #e6f2ff;
+}
